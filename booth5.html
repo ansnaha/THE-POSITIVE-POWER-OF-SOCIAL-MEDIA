@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Positive Social Media Booth</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f8ff;
+      padding: 50px;
+    }
+    h1 {
+      color: #ff6f61;
+    }
+    #quote {
+      margin-top: 30px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #2e8b57;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #ffcc00;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #ffaa00;
+    }
+    input, select {
+      padding: 10px;
+      font-size: 18px;
+      margin-top: 10px;
+      width: 80%;
+      max-width: 300px;
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 The Power of Positive Social Media 💖</h1>
+  <p>Answer this question to get your positive boost!</p>
+
+  <!-- Question -->
+  <p>How do you usually spread positivity online?</p>
+  <input type="text" id="userAnswer" placeholder="Type your answer here..." />
+
+  <br>
+  <button onclick="showQuote()">Submit</button>
+
+  <!-- Quote -->
+  <p id="quote"></p>
+
+  <script>
+    const quotes = [
+      "🌟 You’re amazing, keep shining!",
+      "💪 Every day is a fresh start!",
+      "✨ Your smile can change someone’s day!",
+      "🌈 Positivity looks good on you!",
+      "🚀 Keep going, you’re unstoppable!",
+      "😊 Believe in yourself!",
+      "💖 Spread kindness wherever you go!",
+      "🎉 You just made the world a bit brighter!"
+    ];
+
+    function showQuote() {
+      const userAnswer = document.getElementById("userAnswer").value;
+      if (userAnswer.trim() === "") {
+        alert("Please answer the question first!");
+        return;
+      }
+
+      // Pick random quote
+      const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+      const quoteElement = document.getElementById("quote");
+      quoteElement.innerText = randomQuote;
+      
+      // Animate quote fade in
+      quoteElement.style.opacity = 1;
+
+      // Optional: clear the input
+      document.getElementById("userAnswer").value = "";
+    }
+  </script>
+</body>
+</html>
